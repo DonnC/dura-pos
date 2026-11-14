@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-12",
+  "date": "2026-11-13",
   "scope": "Current cdx prototype only; designed examples, not all possible data values",
   "routes": [
     {
@@ -704,6 +704,198 @@
     }
   ],
   "stateExamples": [
+    {
+      "id": "fx-return-cash-topup",
+      "family": "currency-returns",
+      "screen": "money-in",
+      "setup": "fx-return",
+      "value": "cash-topup",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=money-in&catalog=fx-return-cash-topup",
+      "title": "Money in.",
+      "actualScreen": "money-in",
+      "verified": true
+    },
+    {
+      "id": "fx-return-cash-review",
+      "family": "currency-returns",
+      "screen": "money-in-review",
+      "setup": "fx-return",
+      "value": "cash-review",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=money-in-review&catalog=fx-return-cash-review",
+      "title": "Check money in.",
+      "actualScreen": "money-in-review",
+      "verified": true
+    },
+    {
+      "id": "fx-return-cashier-review",
+      "family": "currency-returns",
+      "screen": "return-review",
+      "setup": "fx-return",
+      "value": "review",
+      "query": "role=worker",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-review&catalog=fx-return-cashier-review&role=worker",
+      "title": "Check the return.",
+      "actualScreen": "return-review",
+      "verified": true
+    },
+    {
+      "id": "fx-return-choose",
+      "family": "currency-returns",
+      "screen": "return-items",
+      "setup": "fx-return",
+      "value": "choose",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-items&catalog=fx-return-choose",
+      "title": "What came back?",
+      "actualScreen": "return-items",
+      "verified": true
+    },
+    {
+      "id": "fx-return-USD",
+      "family": "currency-returns",
+      "screen": "return-items",
+      "setup": "fx-return",
+      "value": "USD",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-items&catalog=fx-return-USD",
+      "title": "What came back?",
+      "actualScreen": "return-items",
+      "verified": true
+    },
+    {
+      "id": "fx-return-ZWG",
+      "family": "currency-returns",
+      "screen": "return-items",
+      "setup": "fx-return",
+      "value": "ZWG",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-items&catalog=fx-return-ZWG",
+      "title": "What came back?",
+      "actualScreen": "return-items",
+      "verified": true
+    },
+    {
+      "id": "fx-return-split",
+      "family": "currency-returns",
+      "screen": "return-items",
+      "setup": "fx-return",
+      "value": "split",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-items&catalog=fx-return-split",
+      "title": "What came back?",
+      "actualScreen": "return-items",
+      "verified": true
+    },
+    {
+      "id": "fx-return-short-usd",
+      "family": "currency-returns",
+      "screen": "return-items",
+      "setup": "fx-return",
+      "value": "short-usd",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-items&catalog=fx-return-short-usd",
+      "title": "What came back?",
+      "actualScreen": "return-items",
+      "verified": true
+    },
+    {
+      "id": "fx-return-short-zwg",
+      "family": "currency-returns",
+      "screen": "return-items",
+      "setup": "fx-return",
+      "value": "short-zwg",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-items&catalog=fx-return-short-zwg",
+      "title": "What came back?",
+      "actualScreen": "return-items",
+      "verified": true
+    },
+    {
+      "id": "fx-return-invalid",
+      "family": "currency-returns",
+      "screen": "return-items",
+      "setup": "fx-return",
+      "value": "invalid",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-items&catalog=fx-return-invalid",
+      "title": "What came back?",
+      "actualScreen": "return-items",
+      "verified": true
+    },
+    {
+      "id": "fx-return-rate-changed",
+      "family": "currency-returns",
+      "screen": "return-items",
+      "setup": "fx-return",
+      "value": "rate-changed",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-items&catalog=fx-return-rate-changed",
+      "title": "What came back?",
+      "actualScreen": "return-items",
+      "verified": true
+    },
+    {
+      "id": "fx-return-missing-rate",
+      "family": "currency-returns",
+      "screen": "return-items",
+      "setup": "fx-return",
+      "value": "missing-rate",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-items&catalog=fx-return-missing-rate",
+      "title": "What came back?",
+      "actualScreen": "return-items",
+      "verified": true
+    },
+    {
+      "id": "fx-return-completed",
+      "family": "currency-returns",
+      "screen": "return-items",
+      "setup": "fx-return",
+      "value": "completed",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-items&catalog=fx-return-completed",
+      "title": "What came back?",
+      "actualScreen": "return-items",
+      "verified": true
+    },
+    {
+      "id": "fx-return-review",
+      "family": "currency-returns",
+      "screen": "return-review",
+      "setup": "fx-return",
+      "value": "review",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-review&catalog=fx-return-review",
+      "title": "Check the return.",
+      "actualScreen": "return-review",
+      "verified": true
+    },
+    {
+      "id": "fx-return-saved",
+      "family": "currency-returns",
+      "screen": "return-review",
+      "setup": "fx-return",
+      "value": "saved",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-review&catalog=fx-return-saved",
+      "title": "Return saved.",
+      "actualScreen": "return-review",
+      "verified": true
+    },
+    {
+      "id": "fx-return-save-failure",
+      "family": "currency-returns",
+      "screen": "return-review",
+      "setup": "fx-return",
+      "value": "save-failure",
+      "query": "",
+      "url": "-cdx-counter.html?fresh=1&seed=1&invoice=sample&kept=sample&measure=sample&returns=sample&access=sample&reports=sample&recovery=ready&fiscal=unknown&screen=return-review&catalog=fx-return-save-failure",
+      "title": "Return not saved.",
+      "actualScreen": "return-review",
+      "verified": true
+    },
     {
       "id": "change-choose",
       "family": "change",
@@ -3032,8 +3224,8 @@
     },
     {
       "file": "-cdx-money-in.js",
-      "line": 43,
-      "source": "result('Money in saved.',line('Cash added',money(amount))+line('Expected cash now',money(s.cash))+"
+      "line": 51,
+      "source": "result('Money in saved.',line('Cash added',money(amount,currency))+line('Expected cash now',money(balance,currency))+"
     },
     {
       "file": "-cdx-accounts.js",
@@ -3052,7 +3244,7 @@
     },
     {
       "file": "-cdx-receipts.js",
-      "line": 139,
+      "line": 140,
       "source": "result('Return saved.',line('Give the customer',money(lastSale.amount))+"
     },
     {
@@ -3062,7 +3254,7 @@
     },
     {
       "file": "-cdx-partial-returns.js",
-      "line": 104,
+      "line": 110,
       "source": "result('Return saved.',returnPaymentRows(p)+line('Linked receipt',esc(r.id))+"
     },
     {
@@ -3079,6 +3271,11 @@
       "file": "-cdx-review-drafts.js",
       "line": 165,
       "source": "result('Shift closed.',`<p class=\"sub\">${esc(s.name)} · Front counter</p>`+"
+    },
+    {
+      "file": "-cdx-fx-returns.js",
+      "line": 72,
+      "source": "result('Return saved.',fxRefundRows(p)+line('Linked receipt',esc(r.id)),"
     }
   ],
   "feedbackCallsites": [

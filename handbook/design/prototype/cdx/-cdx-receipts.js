@@ -70,7 +70,7 @@ function renderReceipt(checkout=false){
     ${r.payments?r.payments.filter(p=>p.amount>0).map(p=>line('Cash received',money(p.amount,p.currency))).join('')+
       (r.changePayments||[]).map(p=>line('Change given',money(p.amount,p.currency))).join('')+
       (r.changePayments&&Math.round((r.roundingZwgSubcent||0)/100)?line('Rounding',money(Math.round(r.roundingZwgSubcent/100),'ZWG')):'')+
-      line('Rate kept with sale',`USD 1.00 = ${money(r.rateMinor,'ZWG')}`):''}</div>
+      line('Rate kept with sale',Number.isSafeInteger(r.rateMinor)&&r.rateMinor>0?`USD 1.00 = ${money(r.rateMinor,'ZWG')}`:'Not recorded'):''}</div>
     <div class="split">${btn('share-receipt','Share receipt','secondary',saleSaveError&&checkout?'disabled':'')}${btn('print','Print receipt','secondary',saleSaveError&&checkout?'disabled':'')}</div>
     ${checkout?'':returnHistory(r)}`;
   if(checkout)primary(saleSaveError?'retry-sale-save':'next',saleSaveError?'Retry saving this sale':
@@ -93,7 +93,7 @@ actions['find-printer']=()=>showSheet('Available printers',
 screens.refund=()=>{
   if(!lastSale)lastSale=receiptList()[0];
   if(!lastSale){navigate('history');return;}
-  if(s.returnTotals?.[lastSale.id]){navigate('return-items');return;}
+  if(isFxReturn(lastSale)||s.returnTotals?.[lastSale.id]){navigate('return-items');return;}
   screen.innerHTML=heading('Return this sale.',esc(lastSale.id),'receipt')+
     summaryRows(lastSale.items)+line('Cash to refund',money(lastSale.amount,lastSale.currency))+
     select('return-reason','Reason',option('','Choose a reason')+option('wrong','Wrong item')+
@@ -117,6 +117,7 @@ actions['review-refund']=()=>{
   draft.refund={reason:val('return-reason'),other:val('return-other'),restock:val('return-stock')==='yes'};navigate('refund-review');
 };
 screens['refund-review']=()=>{
+  if(isFxReturn(lastSale)){navigate('return-items');return;}
   if(!draft.refund||!lastSale){navigate('refund');return;}
   screen.innerHTML=heading('Approve the return.',`Requested by ${esc(s.name)} · Cash refund`,'refund')+
     line('Original sale',esc(lastSale.id))+line('Cash leaving the drawer',money(lastSale.amount))+
@@ -129,7 +130,7 @@ inputActions['refund-review']=()=>enable('save-refund',val('approval-pin')==='12
 actions['save-refund']=()=>{
   if(val('approval-pin')!=='123456'||!draft.refund||!lastSale)return;
   s.refunds=s.refunds||[];if(s.refunds.includes(lastSale.id))return;
-  if(s.returnTotals?.[lastSale.id]){navigate('return-items');return;}
+  if(isFxReturn(lastSale)||s.returnTotals?.[lastSale.id]){navigate('return-items');return;}
   s.cash-=lastSale.amount;s.sales-=lastSale.amount;s.refunds.push(lastSale.id);
   if(draft.refund.restock)for(const item of lastSale.items){
     const p=products().find(p=>p.id===item.id);if(p&&p.stock!==null){p.stock+=item.qty;

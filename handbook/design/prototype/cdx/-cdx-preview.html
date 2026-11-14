@@ -69,6 +69,7 @@ a{color:inherit;text-underline-offset:4px}button,select{font:inherit}button,a,se
     <button data-journey="access" aria-pressed="false">Manage cashier access</button>
     <button data-journey="reports" aria-pressed="false">Understand the figures</button>
     <button data-journey="workspace" aria-pressed="false">Review tablet task layouts</button>
+    <button data-journey="fxreturns" aria-pressed="false">Refund cash currencies</button>
     <button data-journey="change" aria-pressed="false">Overpayment & change</button>
     <button data-journey="operations" aria-pressed="false">Stock take & direct receipt</button>
     <button data-journey="recovery" aria-pressed="false">Connect & recover devices</button>
@@ -255,6 +256,9 @@ const initialDevice=new URLSearchParams(location.search).get('device');
 if(['phone','narrow','portrait','landscape','wide'].includes(initialDevice))devicePicker.value=initialDevice;
 applyDevice();
 const journeys={
+  fxreturns:[['return-items','worker','Return only what came back.','Choose the currency with the customer; original prices and rate stay.'],
+    ['return-review','worker','Approve the cash going out.','Separate USD and ZWG payouts, beside the items being returned.'],
+    ['return-items','owner','Short on cash? Keep the draft.','Change the payout currency or add cash to this till.']],
   change:[['mixed','worker','Give change in the right currency.','Explicit currency choice, with the available cash alongside.'],
     ['mixed','worker','Split the change when needed.','Enter the USD part; the remaining ZWG is calculated.'],
     ['done','worker','Straight to the receipt.','Received cash, change and rate are part of the receipt.']],
@@ -305,7 +309,7 @@ function journey(name){
   document.querySelector('#fiscal-control').hidden=name!=='fiscal';
   const frames=[...document.querySelectorAll('iframe')];
   journeys[name].forEach(([scene,role,title,copy],i)=>{
-    frames[i].src=`-cdx-counter.html?${name==='change'?'catalog='+['change-ZWG','change-split','change-receipt'][i]+'&':''}screen=${scene}&role=${role}&seed=1&fresh=1${['sell','stock'].includes(scene)?'&shelf=full':''}${scene==='stock-count'?'&take=large':''}${scene==='count-stock-review'?'&take=large&catalog=take-review-differences':''}${scene==='done'?'&catalog=base-done':''}${scene==='pay'||scene==='kept-keep'?'&cash=500':''}${scene.startsWith('invoice-')?'&invoice=sample':''}${scene.startsWith('kept-')?'&kept=sample':''}${scene==='quantity'||scene.startsWith('return-')?'&measure=sample':''}${scene.startsWith('return-')?'&returns=sample':''}${scene==='staff'||scene==='my-access'?'&access=sample':''}${scene==='access-status'?'&access=pending':''}${scene==='reports'||scene.startsWith('report-')?'&reports=sample':''}${name==='reports'||scene.startsWith('report-')?'&period=last7':''}${['connection-review','pair-code','restore-review'].includes(scene)?'&recovery=ready':''}${scene==='fiscal-queue'?'&fiscal=unknown':scene==='fiscal-owner-review'?'&fiscal=refused':scene==='fiscal-close'?'&fiscal=closing':''}`;
+    frames[i].src=`-cdx-counter.html?${name==='change'?'catalog='+['change-ZWG','change-split','change-receipt'][i]+'&':name==='fxreturns'?'catalog='+['fx-return-split','fx-return-review','fx-return-short-zwg'][i]+'&':''}screen=${scene}&role=${role}&seed=1&fresh=1${['sell','stock'].includes(scene)?'&shelf=full':''}${scene==='stock-count'?'&take=large':''}${scene==='count-stock-review'?'&take=large&catalog=take-review-differences':''}${scene==='done'?'&catalog=base-done':''}${scene==='pay'||scene==='kept-keep'?'&cash=500':''}${scene.startsWith('invoice-')?'&invoice=sample':''}${scene.startsWith('kept-')?'&kept=sample':''}${scene==='quantity'||scene.startsWith('return-')?'&measure=sample':''}${scene.startsWith('return-')?'&returns=sample':''}${scene==='staff'||scene==='my-access'?'&access=sample':''}${scene==='access-status'?'&access=pending':''}${scene==='reports'||scene.startsWith('report-')?'&reports=sample':''}${name==='reports'||scene.startsWith('report-')?'&period=last7':''}${['connection-review','pair-code','restore-review'].includes(scene)?'&recovery=ready':''}${scene==='fiscal-queue'?'&fiscal=unknown':scene==='fiscal-owner-review'?'&fiscal=refused':scene==='fiscal-close'?'&fiscal=closing':''}`;
     const article=frames[i].closest('article');article.querySelector('h2').textContent=title;
     article.querySelector('.caption p').textContent=copy;
   });

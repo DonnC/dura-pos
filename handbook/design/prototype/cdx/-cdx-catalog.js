@@ -6,6 +6,7 @@
 
 // Catalog-only fixtures. Every mutation is local fictional preview data.
 function prepareCoverageCase(c){
+  if(c.setup==='fx-return')prepareFxReturn(c);
   if(c.base&&c.screen==='take-history-detail')prepareCoverageCase({setup:'take-history',screen:c.screen});
   if(c.base){
     draft.receive={id:'bread',qty:6,ref:'DEL-012',supplier:'Mambo Wholesale'};

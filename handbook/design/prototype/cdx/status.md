@@ -1,6 +1,6 @@
 # Dura / CDX design status
 
-Updated: 12 November 2026. This is a design prototype, not the Flutter app.
+Updated: 13 November 2026. This is a design prototype, not the Flutter app.
 Current scope: work only in this folder. Do not change app/backend code.
 
 ## Completed — overpayment and stock-take refinement
@@ -11,6 +11,16 @@ Current scope: work only in this folder. Do not change app/backend code.
 - [x] Focused interactions, dark/large-text layouts and phone/tablet previews.
 - [x] Preserve the direct quiet receipt and failed-save retry.
 - [x] Refresh the 100-route, 167-state and 28-dialog catalog.
+
+## Completed — cash refund currencies
+
+- [x] Refund USD, ZWG or split cash against the original receipt and saved rate.
+- [x] Preserve quantities, original prices, Owner approval and linked returns.
+- [x] Cash-shortage recovery and retry without repeating the return.
+- [x] Record USD/ZWG money in separately and return directly to the saved refund draft.
+- [x] Verify repeated returns, role boundaries and responsive layouts.
+- [x] Inspect phone/tablet previews and finish design notes.
+- [x] Refresh and verify the catalog: 100 routes, 183 states and 28 dialogs.
 
 ## Covered
 
@@ -183,7 +193,8 @@ Current scope: work only in this folder. Do not change app/backend code.
 - [x] First cross-screen consistency, accessibility and interruption-state audit.
 - [x] Complete state/dialog coverage inventory and richer older-review draft recovery.
 - [x] Final browser walkthrough as Owner/Cashier and closure of identified design gaps.
-- [ ] Cross-currency refund allocation and insufficient refund-cash states.
+- [x] Cross-currency refund allocation and insufficient refund-cash states.
+- [ ] Review remaining provider/on-account return gaps before the final design walkthrough.
 - [ ] Owner review of the finished catalog, workflow choices and assumptions.
 - [ ] Physical device/keyboard, TalkBack and vendor usability observations.
 - [ ] Figma handoff at the end, after design coverage and final review are complete.
@@ -266,46 +277,49 @@ no Figma file, import package, upload or conversion was created in this pass.
 
 ## Latest summary
 
-12 November: designed overpayment and change currency on the current payment
-screen. Choose USD, ZWG or split change; only the USD part needs typing for split
-change. Available drawer balances, insufficient cash and a changed-rate recovery
-remain beside the payment. Exact payment stays quick. Saving opens the same quiet
-receipt directly, including received cash, actual change and the retained rate.
+13 November: added refund currency choices to eligible USD/ZWG cash receipts.
+The existing quantity-selection screen offers USD, ZWG or split cash; split asks
+for the USD part and calculates ZWG. The review keeps returned items beside the
+actual payouts on tablets, then asks for Owner approval. Phone keeps a readable
+column and reachable primary action. No new page or confirmation dialog was added.
 
-Synthesized the supplied stock-take examples into Dura's scalable workflow:
-inline counted quantities and differences, optional item reasons with typed Other,
-a shared reason for remaining differences, and searchable/paged completed-count
-history. Counting stays direct, searchable, resumable and bounded to 20 inputs;
-there is no added stock-take dashboard or compulsory per-item modal/save.
-Completed snapshots retain their original quantities and reasons when stock later
-changes. Existing Owner/Cashier boundaries stay in place.
+Original receipt prices and the saved rate apply. Today's changed prices/rate do
+not alter the refund. Cash shortage sits beside the currency choice, blocks Review
+and offers Add cash to till while preserving the draft. Money in records the chosen
+USD or ZWG balance separately and returns directly to the refund draft. Current drawer balances
+are checked again at approval. Partial returns retain cumulative rounding, and
+linked history records the actual currencies paid. The original sale stays intact.
+A failed save offers Retry saving for the same return, with no success check or
+repeated cash/stock posting. Existing kept-change returns retain their rules.
 
-Passed: explicit currency choice, USD/ZWG/split drawer effects, insufficient cash,
-retained draft and rate-change recovery; 500-item operations/reload/recount checks;
-per-item reasons and immutable history after reload; 72 new phone/tablet layouts
-at 320/390/768/1024 px in light/dark/enlarged text; 48 quiet-receipt layouts and
-receipt failure/retry; existing journey regression; phone/tablet preview controls.
-Ten new captures were rendered and the phone/tablet layouts inspected.
-Catalog passed: 100 routes, 167 states, 28 dialogs, 20 dialog callsites,
-13 completion callsites and 112 dialog layouts. The workspace review also passed
-100 screen audits and 156 layouts, including header, role and resize checks.
+Passed: allocation, original-rate retention, split payout, draft reload, cash
+shortage and Money-in navigation, approval-time balance change, Cashier receipt
+boundary, wrong PIN, cumulative rounding and once-only failed-save retry; 120 new
+light/dark/enlarged-text layouts at 320/390/768/1024 px; 72 existing quantity/return
+layouts and 48 quiet-receipt layouts; live phone/tablet preview controls.
+Eight local preview captures were rendered and inspected. They are ignored by Git.
+Catalog passed: 100 routes, 183 state examples, 28 dialogs, all 20 dialog
+call sites, 14 completion sites and 112 dialog layouts. Operations regression
+also passed 96 layouts, including stock take, receipts and cash movements.
+A missing-rate receipt explicitly shows Not recorded instead of an invalid amount.
 
-Decisions / assumptions: USD/ZWG and the rate are fictional configured examples.
-Change choice is explicit for cross-currency overpayment; incoming cash counts
-as available, but cash denominations are not modeled. Rounding occurs once to the
-selected currency's cents and the residual is retained. A changed shop rate keeps
-the typed tender but requires checking change again. History is Owner-only and
-shows the last ten counts on this device; it is not a full journal or upload
-confirmation. Starting a new shop clears these local prototype histories.
+Decisions / assumptions: single-currency receipts suggest that currency; mixed
+receipts require an explicit choice. The customer agrees the payout currency and
+the Owner approves it; this is a proposed shop policy, not a legal-policy claim.
+The original USD/ZWG rate applies, not today's rate. No cash denomination, exchange
+fee, automatic kept-change substitution or provider refund is modeled here.
+These converted-refund examples use USD pricing, matching the preceding checkout
+slice. Other pricing currencies retain the earlier plain cash-return design.
+Missing rate/payment information blocks this conversion flow for Owner review.
 
-All work stayed in cdx. No app/backend code, skills or Figma files changed.
-Open [-cdx-preview.html](-cdx-preview.html) and choose **Overpayment & change**,
-then use Device to compare phone and tablet. Details and stock-take synthesis:
-[-cdx-overpayment-and-count-history.md](-cdx-overpayment-and-count-history.md).
+All changes stayed in cdx; no app/backend code or Figma work. Open
+[-cdx-preview.html](-cdx-preview.html), choose **Refund cash currencies**, then
+switch Device. Detailed scope and assumptions:
+[-cdx-currency-refunds.md](-cdx-currency-refunds.md).
 
-Next: design refund allocation for these currency combinations, then continue the
-final catalog walkthrough. Physical devices, scanner/keyboard, TalkBack and vendor
-observations remain open. Figma stays at the end after coverage and owner review.
+Next: review provider/on-account return gaps and the final screen catalog, then
+Owner review. Physical-device, scanner/keyboard-inset, TalkBack and vendor checks
+remain open. Figma stays deferred until design coverage and final review finish.
 
 ## Completed — keep image previews out of Git
 
@@ -315,4 +329,4 @@ observations remain open. Figma stays at the end after coverage and owner review
 
 This stages image removals for the next commit; earlier commits retain their images.
 No history rewrite or commit was made. Editable prototype sources stay tracked.
-Next design work remains cross-currency refund allocation.
+That cleanup pass preceded the currency-refund work summarized above.

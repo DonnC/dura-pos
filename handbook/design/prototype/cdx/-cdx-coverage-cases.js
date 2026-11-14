@@ -7,6 +7,11 @@
 // Explicit designed examples, not an enumeration of every possible data value.
 (()=>{
 const states=[];
+for(const [value,screen] of [['cash-topup','money-in'],['cash-review','money-in-review']])states.push({id:'fx-return-'+value,family:'currency-returns',screen,setup:'fx-return',value,query:''});
+states.push({id:'fx-return-cashier-review',family:'currency-returns',screen:'return-review',setup:'fx-return',value:'review',query:'role=worker'});
+for(const value of ['choose','USD','ZWG','split','short-usd','short-zwg','invalid','rate-changed','missing-rate','completed',
+ 'review','saved','save-failure'])states.push({id:'fx-return-'+value,family:'currency-returns',
+ screen:['review','saved','save-failure'].includes(value)?'return-review':'return-items',setup:'fx-return',value,query:''});
 for(const value of ['choose','USD','ZWG','split','short','rate'])states.push({id:'change-'+value,
  family:'change',screen:'mixed',setup:'change',value,query:''});
 states.push({id:'change-receipt',family:'change',screen:'done',setup:'change-receipt',query:''},

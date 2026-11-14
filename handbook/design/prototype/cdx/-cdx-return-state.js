@@ -10,7 +10,7 @@ function returnTally(r){
   return s.returnTotals?.[r.id]||{qty:r.items.map(i=>full?i.qty:0),amount:full?r.amount:0,kept:0};
 }
 function canReturn(r){return r&&r.currency===s.currency&&
-  (s.role==='owner'||r.who===s.name)&&['Cash','Cash · change kept','Kept change','Kept change + cash'].includes(r.method);}
+  (s.role==='owner'||r.who===s.name)&&(['Cash','Cash · change kept','Kept change','Kept change + cash'].includes(r.method)||isFxReturn(r));}
 function returnDraft(r){
   if(s.returnDraft?.sale!==r.id)s.returnDraft={sale:r.id,qty:r.items.map(()=>''),
     restock:r.items.map(()=>false),reason:''};return s.returnDraft;
@@ -40,12 +40,14 @@ function returnPlan(r){
   else if(!s.active)error='Open this till before saving a return.';
   else if(r.keptUsed&&(!c||!s.kept?.verified||s.kept.currency!==r.currency)){
     error='The original kept-change balance is unavailable here. Keep the receipt and ask the owner.';
-  }else if(cash>s.cash)error=`Only ${money(s.cash)} is expected in this till. Keep this draft and return when cash is available.`;
+  }else if(cash>s.cash&&!isFxReturn(r))error=`Only ${money(s.cash)} is expected in this till. Keep this draft and return when cash is available.`;
   if(!lines.length&&!error)error='Enter the quantities that came back. Leave other items at zero.';
   if(d.reason==='other'&&(!d.other||d.other.trim().length<3))error='Explain the other reason for this return.';
-  return {d,prior,lines,amount,cash,kept,customer:c,error};
+  const plan={d,prior,lines,amount,cash,kept,customer:c,error};
+  return isFxReturn(r)?fxReturnPlan(r,plan):plan;
 }
-function returnPaymentRows(plan){return (plan.kept?line('Refund total',money(plan.amount)):'')+
+function returnPaymentRows(plan){if(plan.payouts)return fxRefundRows(plan);
+  return (plan.kept?line('Refund total',money(plan.amount)):'')+
   line('Cash to give back',money(plan.cash))+
   (plan.kept?line('Restore kept change',money(plan.kept),'For '+esc(plan.customer?.name)):'');}
 function returnHistory(r){
@@ -55,7 +57,8 @@ function returnHistory(r){
     line('Original sale less returns',money(r.amount-t.amount,r.currency))+
     (s.partialReturns||[]).filter(e=>e.sale===r.id).map(e=>line(esc(e.reference),money(e.amount,r.currency),
       e.lines.map(l=>`${esc(l.name)} · ${esc(l.quantity)}`).join(' / ')+
-      ` · Cash ${money(e.cash,r.currency)}${e.kept?' · Kept change restored '+money(e.kept,r.currency):''}`)).join('');
+      (e.payouts?' · Cash '+e.payouts.map(p=>money(p.amount,p.currency)).join(' + '):
+      ` · Cash ${money(e.cash,r.currency)}${e.kept?' · Kept change restored '+money(e.kept,r.currency):''}`))).join('');
 }
 if(q.get('returns')==='sample'){
   const rice=products().find(p=>p.id==='rice');
