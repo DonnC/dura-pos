@@ -1,11 +1,9 @@
-# Pull requests run verification only, with a read-only token. A push to main
-# verifies again and then runs the release job, which publishes only when
-# release.json declares release intent. See handbook/decisions/0004.
+# Runs only when started from the Actions tab (decision 0013). With the
+# pull_request and main triggers restored, it follows decision 0004: verify on
+# pull requests, then release from main when release.json asks for it.
 name: Verification and release
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -15,7 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   verify:
-    runs-on: windows-2025
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     defaults:
       run:
@@ -26,8 +24,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - id: sdk
-        shell: pwsh
-        run: Add-Content $env:GITHUB_OUTPUT "version=$(Get-Content .flutter-version)"
+        run: echo "version=$(cat .flutter-version)" >> "$GITHUB_OUTPUT"
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
           flutter-version: ${{ steps.sdk.outputs.version }}
@@ -41,9 +38,7 @@ jobs:
       - run: dart run melos run verify
       - run: dart run melos run generate
       - run: git diff --exit-code -- pubspec.lock packages/dura_data/lib/src/storage/local_database.g.dart
-      # Kotlin's incremental cache fails when the pub cache and the repository
-      # are on different drives, as they are on GitHub's Windows runners.
-      - run: flutter build apk --debug "--android-project-arg=kotlin.incremental=false"
+      - run: flutter build apk --debug
         working-directory: client/apps/dura
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -58,7 +53,7 @@ jobs:
           if-no-files-found: ignore
   templates:
     # Uses the runner image's own Python, so no extra action is pinned.
-    runs-on: windows-2025
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
@@ -76,7 +71,7 @@ jobs:
       - run: python -m dura_templates excel
   hub:
     # Uses the runner image's own Node; the hub's tests need Node 22 or later.
-    runs-on: windows-2025
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
@@ -91,7 +86,7 @@ jobs:
   release:
     needs: [verify, templates, hub]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: windows-2025
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
       run:
@@ -104,8 +99,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - id: sdk
-        shell: pwsh
-        run: Add-Content $env:GITHUB_OUTPUT "version=$(Get-Content .flutter-version)"
+        run: echo "version=$(cat .flutter-version)" >> "$GITHUB_OUTPUT"
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
           flutter-version: ${{ steps.sdk.outputs.version }}

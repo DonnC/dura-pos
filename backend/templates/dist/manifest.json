@@ -14,31 +14,31 @@
     "USD": {
       "myShop": {
         "file": "USD/My Shop.xlsx",
-        "sha256": "031c03dd08d9452872c0f3d83c7aaf45d70aa212581afd19ad7fa36b2b9759c8"
+        "sha256": "721657ca5670ea20cf2cac959c5c22033f2db856e87513cedba777ed20e8add9"
       },
       "month": {
         "file": "USD/Month.xlsx",
-        "sha256": "ac3ef0a0ac963ac83953f552d405521a642659203c26487ce40a1649f0e798cf"
+        "sha256": "02104a39db36130046c9c80c4bf0d0fc32df7c85832465f8564ad7d40815a9a2"
       }
     },
     "ZWG": {
       "myShop": {
         "file": "ZWG/My Shop.xlsx",
-        "sha256": "de12b09cee3a86ceac52947e06e642c51f79c146e30e123a3d1a7c9835d4ee8b"
+        "sha256": "efd94c3d323317dd693d83337380145b70f3cecc0d99e93b0e3806b2b773ebde"
       },
       "month": {
         "file": "ZWG/Month.xlsx",
-        "sha256": "625786d38470c63fac961ea2bd5ac831feb36ebd3eccd36eae2056738ace4512"
+        "sha256": "4757191b019508cce008f28005cdcfb4a071e84300219c386e593241f53b35e5"
       }
     },
     "ZAR": {
       "myShop": {
         "file": "ZAR/My Shop.xlsx",
-        "sha256": "ada7fd4442b6f07313b6c586c4f781a0e6d0842dee9150d4652e745d5c93f0c8"
+        "sha256": "eff8672db68bb5e6f532001a74b47a87b5ba170ccf869dc592fe98cb565fa642"
       },
       "month": {
         "file": "ZAR/Month.xlsx",
-        "sha256": "283a55b658ad0760eca8b4cf8ab77edcb82dec458170ceb9c9bcb785990765ad"
+        "sha256": "c7097b954e9a58ab40f3e07d94923d936f41a5499e8e05ed786480c9c4698f90"
       }
     }
   }

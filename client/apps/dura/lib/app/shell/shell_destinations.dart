@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT
 
 import 'package:dura_ui/dura_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app_copy.dart';
 import 'shell_role.dart';

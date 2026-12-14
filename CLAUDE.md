@@ -10,6 +10,20 @@ changed since the notes, and says which document wins when they disagree:
 code, then decisions, then the handbook, then notes (`12`, then `10`), then
 research. Also follow `AGENTS.md` and the skills in `.agents/skills/`.
 
+## Application-specific instructions
+
+The Flutter workspace is in `client/`.
+
+When working on anything inside `client/`:
+
+- Read and follow `client/AGENTS.md`.
+- Read `client/.ai/flutter-engineering/FLUTTER_ENGINEERING.md`.
+- Use the flutter-engineering skill.
+- Apply Flutter-specific architecture, design, testing and
+  security standards only to the Flutter application.
+
+Do not apply Flutter-specific rules to unrelated modules.
+
 ## Standing rules
 
 - **No AI attribution** (no Co-Authored-By or "generated with" lines) in

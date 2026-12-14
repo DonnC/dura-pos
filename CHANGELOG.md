@@ -42,6 +42,32 @@
   foreground. App screens, workflows and business logic stay unchanged.
 - Review light/dark control goldens and add theme-contrast and launcher checks.
 
+### Changed: CI runs by hand, and goldens are paused
+
+- **CI runs only when started from the Actions tab,** on Linux instead of
+  Windows. Run the verify command for each part you change
+  ([decision 0013](handbook/decisions/0013-local-checks-and-paused-ci.md)).
+- **Golden comparisons are skipped** while the Counter design changes. Golden
+  tests carry the `golden` tag; `melos run test:goldens` runs them, and now
+  includes the app shell.
+- **The templates in `dist/` are rebuilt,** with new manifest hashes. Workbook
+  contents are unchanged: zip bytes differ between operating systems.
+- **Compatibility:** no app, event, database, workbook layout or hub protocol
+  change.
+
+### Changed: Flutter 3.50 foundation
+
+- Pin Flutter 3.50.2 and migrate the app and UI components to the standalone
+  Material library, following the
+  [Flutter migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
+- Use google_fonts 9 with the existing bundled Roboto fonts and downloads
+  disabled. Theme colours and component contracts stay the same.
+- Align the Android Gradle plugin and wrapper with Flutter 3.50's supported
+  versions.
+- Correct Flutter instruction paths and consolidate the engineering workflow.
+  Document feature branches from `develop` and substantial pull requests.
+- No local database, event, workbook layout or hub protocol migration.
+
 ### Changed: versions can't drift apart
 
 - **`melos run check` compares every repeated version with `release.json`:** the app,

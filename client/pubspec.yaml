@@ -25,8 +25,8 @@ melos:
       run: dart run tool/test_workspace.dart
       description: Run every implemented package test target.
     test:goldens:
-      run: dart run melos exec --scope=dura_ui -- flutter test --no-pub test/theme_golden_test.dart
-      description: Compare the reusable UI visual baseline.
+      run: dart run melos exec --scope=dura_ui --scope=dura_pos -- flutter test --no-pub --run-skipped --tags golden
+      description: Compare the reviewed images (paused in verify until the design settles).
     generate:
       run: dart run melos exec --scope=dura_data -- dart run build_runner build
       description: Regenerate Drift database mappings.

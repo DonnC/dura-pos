@@ -19,7 +19,7 @@ UX standard, read `../product/` first; `../README.md` maps every document.
 | Development | Behaviour-first TDD, contract tests, widget tests, goldens and integration tests |
 | Records | Immutable uploaded event journal plus readable, rebuildable Sheets/Excel views |
 | Staff device option | Dedicated business phone/account with app PINs and optional owner-managed device/app locks |
-| CI | Verify on pull requests and pushes to main; release only from main after all gates pass (decision 0004) |
+| CI | Paused: local verify commands are the gate, and the workflow runs on Linux only when started by hand (decision 0013). Release only from main after all gates pass (decision 0004) |
 | Dependency updates | Monthly grouped routine updates; no automatic merging |
 | Release policy | Meaningful changes update the changelog; release-intent main commits carry a new version and reviewed notes |
 | Branding | Shop Sign wordmark and d; charcoal, chalk and sign red ([0011](../decisions/0011-shop-sign-identity.md)) |

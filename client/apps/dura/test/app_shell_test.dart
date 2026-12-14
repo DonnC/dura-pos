@@ -8,8 +8,8 @@ import 'package:dura_core/dura_core.dart';
 import 'package:dura_pos/app/app_copy.dart';
 import 'package:dura_pos/app/shell/shell_role.dart';
 import 'package:dura_ui/dura_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'support/fonts.dart';
 import 'support/recording_analytics.dart';
@@ -173,7 +173,7 @@ void main() {
           find.byType(MaterialApp),
           matchesGoldenFile('goldens/app_shell_$name.png'),
         );
-      });
+      }, tags: 'golden');
     }
   });
 }

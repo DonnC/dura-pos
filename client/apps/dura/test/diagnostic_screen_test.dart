@@ -16,9 +16,9 @@ import 'package:dura_pos/features/diagnostics/diagnostic_providers.dart';
 import 'package:dura_pos/features/diagnostics/diagnostic_screen.dart';
 import 'package:dura_pos/features/diagnostics/usage_recording.dart';
 import 'package:dura_ui/dura_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'support/memory_preferences.dart';
 import 'support/recording_analytics.dart';

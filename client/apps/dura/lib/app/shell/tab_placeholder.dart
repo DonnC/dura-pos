@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT
 
 import 'package:dura_ui/dura_ui.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A tab whose work arrives in a later update. It says so plainly, rather
 /// than showing buttons that do nothing.

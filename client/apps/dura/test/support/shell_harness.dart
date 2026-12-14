@@ -13,8 +13,8 @@ import 'package:dura_pos/app/shell/shell_role.dart';
 import 'package:dura_pos/app/shell/shell_role_provider.dart';
 import 'package:dura_pos/features/diagnostics/diagnostic_store_provider.dart';
 import 'package:dura_ui/dura_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'fake_diagnostic_store.dart';
 import 'memory_preferences.dart';

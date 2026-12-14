@@ -4,8 +4,8 @@
 // found in the LICENSE file at the repository root.
 // SPDX-License-Identifier: MIT
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/dura_context.dart';
 import 'dura_field_decoration.dart';

@@ -2,9 +2,11 @@
 
 ## Initial activation status
 
-Root .github contains active configuration files, not templates. The foundation
-workflow runs current tests/goldens, analysis, generated-code drift and Android
-debug compilation on Windows. GitHub execution itself is unverified until a push.
+Root .github contains active configuration files, not templates. The workflow
+is paused ([decision 0013](../decisions/0013-local-checks-and-paused-ci.md)): it
+runs on Linux only when started by hand, and the local verify commands are the
+gate. When run, it covers current tests, analysis, generated-code drift, the
+templates and the hub, and Android debug compilation.
 Native emulator/fiscal, workbook and sync suites are not implemented; the fuller
 gates below apply as those capabilities are introduced. No empty suites are used
 to claim they passed. Publishing is disabled in release.json.
@@ -75,21 +77,27 @@ Preview:
 - Preserve an unconfirmed wallet payment after restart and recheck its original reference.
 ### Compatibility
 - No file-layout migration required.
-### Validation
-- Restart/unknown-payment regression test; payment adapter contract suite.
 ```
 
 ## Release from main
 
-The workflow runs the verify job on every pull request (read-only token) and on
-every push to `main`. The release job runs only on a push to `main`. No tag,
-schedule or manual trigger is included. Superseded pull-request runs are
-cancelled; main runs are serialized and never cancelled mid-publication
-(decision 0004). No automatic dependency merging. Repository branch/ruleset configuration is a
-separate future action, not accomplished by these templates.
+The current workflow is manual-only and cannot run the release job
+(decision 0013). Local checks cover development; a manual CI run is reserved for
+a substantial change. Related commits can accumulate on a feature branch before
+one reviewable pull request targets `develop`.
 
-Every main push runs checks. A release-intent commit additionally changes the
-release manifest, app/workspace version and reviewed release notes/changelog
+`main` holds the stable app, `develop` integrates new work, and active features
+use `feat/<name>`. Maintained older versions can use `release/v<version>`;
+`v<version>` tags identify fixed versions. Merged feature branches can be removed
+once they are no longer needed.
+
+Under decision 0004's release policy, restoring automatic CI means verification
+on pull requests and main pushes, with publication limited to verified main
+pushes. It requires a new review of runner baselines and branch rules. There is
+no automatic dependency merging.
+
+With automatic CI restored, every main push runs checks. A release-intent commit
+changes the release manifest, app/workspace version and reviewed release notes/changelog
 together. After all checks, native tests and signed build pass, CI creates the
 GitHub tag/release and uploads those exact verified artifacts. Documentation-only
 pushes still update Unreleased when meaningful, but do not force an app release.
@@ -150,10 +158,9 @@ was misclassified. Missing test targets must fail activation/CI, not pass via
 ## Monthly Dependabot
 
 Routine updates: monthly, grouped minor/patch separately from major updates for
-Pub, Gradle and GitHub Actions. Limit open routine PRs to two per ecosystem.
-Start with these bounded groups rather than assume every ecosystem can share
-one PR. Add npm only when the hub actually has an npm manifest; document that
-addition. Security alerts are not suppressed until the monthly routine cycle;
+Pub, Gradle, npm, pip and GitHub Actions. Limit open routine PRs to two per
+ecosystem. Groups are separate per ecosystem, not one cross-ecosystem PR.
+Security alerts are not suppressed until the monthly routine cycle;
 security-update scheduling and limits are separate GitHub behaviour.
 
 Review dependency licence, maintenance, platform support, minimum SDK effects,

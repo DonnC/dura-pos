@@ -148,7 +148,7 @@ install.
 
 ### Run the app
 
-You'll need Flutter 3.47.9 (pinned in
+You'll need Flutter 3.50.2 (pinned in
 [`client/.flutter-version`](client/.flutter-version)), the Android SDK, Java 17, and
 a device or emulator. No Google account is needed yet.
 
@@ -161,7 +161,8 @@ cd apps/dura
 flutter run
 ```
 
-The current build opens the foundation screen and diagnostic settings.
+The current build opens the four-tab app shell and diagnostic settings.
+The selling screens are not implemented yet.
 
 ### Test the hub
 

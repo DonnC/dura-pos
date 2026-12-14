@@ -8,9 +8,9 @@ import 'dart:async';
 
 import 'package:dura_core/dura_core.dart';
 import 'package:dura_ui/dura_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../analytics_provider.dart';
 import '../app_copy.dart';

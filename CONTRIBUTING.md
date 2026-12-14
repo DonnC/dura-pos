@@ -129,6 +129,11 @@ output.
 ## 6. Pull requests
 
 - **Branch from `develop`,** and target `develop`.
+- Use `feat/<name>` for a feature. Keep related work on that branch and open a
+  pull request when it forms a substantial, reviewable change.
+- `main` holds the stable app; `develop` integrates new work. A maintained older
+  version can use `release/v<version>`; a tag `v<version>` marks a fixed version.
+  Remove merged feature branches once they are no longer needed.
 - **Fill in the PR template:**
   - the shop workflow affected;
   - the TDD evidence;

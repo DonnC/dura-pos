@@ -86,7 +86,8 @@ Paynow <--- the hub, with the shop's keys
 | `client/packages/dura_hub` | The hub adapter behind the backend port in `dura_core`, tested against a live hub. No screen uses it yet |
 | Not started | Selling screens, hub install and update, usage upload to Drive, fiscalisation |
 
-GitHub Actions runs on pull requests (`verify`, `hub`, `templates`). Don't
+GitHub Actions is paused (decision 0013): it runs on Linux only when started by
+hand, and the local verify commands are the gate. Don't
 report anything above as proven beyond what the tests show.
 
 ## The order of work

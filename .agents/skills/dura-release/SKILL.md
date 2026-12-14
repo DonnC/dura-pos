@@ -33,8 +33,10 @@ description: Prepare or verify Dura POS changelogs, release metadata, monthly de
   packages on its own. Document migrations, backups, downgrade limits and
   checks not performed.
 - **CI:**
-  - verification runs on pull requests and on pushes to `main`;
-  - the release job runs only on a push to `main`;
+  - paused for now (decision 0013): the workflow runs on Linux only when
+    started by hand, so local verify commands are the gate;
+  - when turned back on, verification runs on pull requests and on pushes to
+    `main`, and the release job runs only on a push to `main`;
   - failed tests prevent publication;
   - artifacts match the exact commit checked;
   - no suite passes as an empty filter or with `|| true`.

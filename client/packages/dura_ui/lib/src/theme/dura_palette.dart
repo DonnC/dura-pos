@@ -4,7 +4,7 @@
 // found in the LICENSE file at the repository root.
 // SPDX-License-Identifier: MIT
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Brand colours are defined here; widgets consume semantic theme colours.
 ///

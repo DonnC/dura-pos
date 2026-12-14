@@ -50,6 +50,8 @@ Numbered, never rewritten: a later decision supersedes an earlier one.
 | [0010](decisions/0010-double-entry-records.md) | Double-entry records: one row, two sides, with no new tabs |
 | [0011](decisions/0011-shop-sign-identity.md) | The Shop Sign identity: custom wordmark and d, charcoal, chalk and sign red |
 | [0012](decisions/0012-counter-design-and-ui-foundation.md) | The Counter design leads the app; components wrap Flutter's widgets and read theme tokens; an enforced tracker; local problem and usage logs |
+| [0013](decisions/0013-local-checks-and-paused-ci.md) | Local checks are the gate; CI is paused and moves to Linux; golden comparisons paused until the design settles |
+| [0014](decisions/0014-flutter-350-and-material-packages.md) | Flutter 3.50.2; standalone Material widgets and compatible bundled-font theming |
 
 Use the [template](decisions/0000-template.md) for a new decision.
 

@@ -39,9 +39,12 @@ Fakes must run against the same contracts as real adapters.
 
 Use Flutter test's matchesGoldenFile with a local harness. Pin Flutter, runner
 image, fonts/assets, locale, time zone, device-pixel ratio, clock and sample data.
-The initial canonical baseline is Windows with Flutter 3.47.9 and test fonts;
-CI uses Windows to match. A future Linux baseline requires reviewed qualification.
-Contributors on other OSes use the canonical environment for visual updates.
+Golden comparisons are paused while the Counter design changes
+([decision 0013](../decisions/0013-local-checks-and-paused-ci.md)): golden tests
+carry the `golden` tag, skipped by default, and `dart run melos run test:goldens`
+runs them. The current images were recorded on Windows with Flutter 3.47.9,
+and other systems render text edges slightly differently. A new baseline names
+the system it was recorded on; a CI runner needs its own.
 
 Start at phone widths 320 and 390 logical pixels; add a desktop layout when
 desktop starts. Cover light/dark mode, long names, empty/error/loading/pending
@@ -86,12 +89,12 @@ does not prove correctness and must not replace behavioural evidence. Exclude
 generated files openly. Other packages report coverage and establish baselines
 in the scaffold phase; do not invent current percentages.
 
-Run `dart run melos run verify` locally before opening a pull request. CI runs
-the verify job on every pull request and again on main: format, analysis, generated-file drift, dependency-boundary checks,
-unit/contract/widget/golden tests, schema/sample checks, and Android recovery
-integration tests before release. Failure produces diagnostics and no release.
-Integration suites join the CI job as they are implemented; until then the
-pull-request job covers only the current targets.
+Run `dart run melos run verify` before a change is ready. While CI is paused
+(decision 0013), that run is the gate. It covers format, analysis,
+generated-file drift, dependency-boundary checks and unit/contract/widget tests.
+When CI is turned back on, it runs the same verify on pull requests and on main,
+plus schema/sample checks and, later, Android recovery integration tests before
+release. Integration suites join as they are implemented.
 
 The foundation has real tests for log rotation/redaction/archives, SQLite reopen,
 UI interactions, sharing confirmation and shared-control goldens. It does not yet

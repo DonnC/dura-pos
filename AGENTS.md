@@ -27,6 +27,20 @@ follow [CONTRIBUTING](CONTRIBUTING.md), which says the same in more detail.
 - **New design notes** go in `notes/` as `NN-topic.md`. New decisions go in
   `handbook/decisions/`.
 
+## Application-specific instructions
+
+The Flutter workspace is in `client/`.
+
+When working on anything inside `client/`:
+
+- Read and follow `client/AGENTS.md`.
+- Read `client/.ai/flutter-engineering/FLUTTER_ENGINEERING.md`.
+- Use the flutter-engineering skill.
+- Apply Flutter-specific architecture, design, testing and
+  security standards only to the Flutter application.
+
+Do not apply Flutter-specific rules to unrelated modules.
+
 ## Skills
 
 Project workflows live in [`.agents/skills/`](.agents/skills/). Apply:

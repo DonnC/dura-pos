@@ -17,7 +17,7 @@ Each component has:
 
 - **a `README.md`** that says what it is, how to set it up, how to run it,
   and how to verify it;
-- **one verify command,** which CI runs;
+- **one verify command,** run locally before a change is ready (CI is paused, decision 0013);
 - **a pinned toolchain:**
   - `client/.flutter-version` and `pubspec.lock`;
   - `backend/hub/package.json` with a lockfile, and a Node version;

@@ -4,8 +4,8 @@
 // found in the LICENSE file at the repository root.
 // SPDX-License-Identifier: MIT
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../app/app_copy.dart';
 import '../../app/shell/shell_role.dart';

@@ -29,9 +29,10 @@ widgets; use state for actual asynchronous/lifecycle needs. Dispose owned router
 controllers, subscriptions, timers and database handles. Do not dispose resources
 owned by a caller. Check mounted after awaits; test completion after unmount.
 
-Typography uses google_fonts 8.2.1 and bundled Roboto Regular/Medium/Bold with
-runtime fetching disabled. Version 9's TextTheme uses material_ui and does not
-match the scaffold's Flutter Material TextTheme; qualify that migration separately.
+Typography uses google_fonts 9 and bundled Roboto Regular/Medium/Bold with
+runtime fetching disabled. Material widgets and theme types come from
+`material_ui`, including the TextTheme used by google_fonts
+([decision 0014](../decisions/0014-flutter-350-and-material-packages.md)).
 Visual tests load the same fonts as the app. Keep intentional baseline PNGs in
 version control; ignore actual/failure/diff renders. They are not branding assets.
 

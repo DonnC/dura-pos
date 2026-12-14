@@ -5,9 +5,9 @@
 // SPDX-License-Identifier: MIT
 
 import 'package:dura_ui/dura_ui.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Compare the same bundled Google Fonts typography that the app renders,
 /// and real icons instead of the test font's boxes.
